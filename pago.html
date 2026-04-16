@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pago de mantenimiento</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav container">
+    <a class="brand" href="dashboard.html">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Sistema de Agua</div>
+        <div class="muted" style="font-size:.84rem">Prototipo web</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="agua.html">Agua</a>
+      <a href="censo.html">Censo</a>
+      <a href="gasto.html">Gasto mensual</a>
+      <a href="pago.html">Pago mantenimiento</a>
+      <a href="notificaciones.html">Notificaciones</a>
+      <a href="login.html">Login</a>
+      <a href="registro.html">Registro</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const current = location.pathname.split('/').pop();
+  document.querySelectorAll('.links a').forEach(a => {
+    if (a.getAttribute('href') === current) a.classList.add('active');
+  });
+});
+</script>
+
+<main class="container">
+  <section class="hero">
+    <h1>Pago de mantenimiento</h1>
+    <p>Registro de pagos por período, consulta de vivienda y control de cumplimiento de cuotas comunitarias.</p>
+  </section>
+
+  <section class="grid grid-2">
+    <div class="card">
+      <h2>Mantenimiento realizado</h2>
+      <div class="field">
+        <label>Período a pagar</label>
+        <select><option>2026 - Trimestre 1</option><option>2026 - Trimestre 2</option></select>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>Detalle del mantenimiento</label>
+        <textarea>Se realizó inspección de tubería principal, ajuste de válvula y limpieza preventiva del sistema de distribución.</textarea>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn secondary">Ver historial</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Persona que pagará</h2>
+      <div class="form-grid">
+        <div class="field"><label>Número de casa</label><input type="text" value="012"></div>
+        <div class="field"><label>Estado del período</label><input type="text" value="Pendiente"></div>
+        <div class="field"><label>Dirección</label><input type="text" value="Sector central, calle 2"></div>
+        <div class="field"><label>Monto</label><input type="number" value="125"></div>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn">Buscar</button>
+        <button class="btn success">Pagado</button>
+        <button class="btn secondary">Cancelar</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="footer container">Prototipos HTML del Sistema de Gestión y Control del Agua</div>
+</body>
+</html>

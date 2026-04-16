@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingreso de censo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav container">
+    <a class="brand" href="dashboard.html">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Sistema de Agua</div>
+        <div class="muted" style="font-size:.84rem">Prototipo web</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="agua.html">Agua</a>
+      <a href="censo.html">Censo</a>
+      <a href="gasto.html">Gasto mensual</a>
+      <a href="pago.html">Pago mantenimiento</a>
+      <a href="notificaciones.html">Notificaciones</a>
+      <a href="login.html">Login</a>
+      <a href="registro.html">Registro</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const current = location.pathname.split('/').pop();
+  document.querySelectorAll('.links a').forEach(a => {
+    if (a.getAttribute('href') === current) a.classList.add('active');
+  });
+});
+</script>
+
+<main class="container">
+  <section class="hero">
+    <h1>Ingreso de censo</h1>
+    <p>Registro de habitantes por vivienda para apoyar el control de cuotas, análisis de consumo y trazabilidad comunitaria.</p>
+  </section>
+
+  <section class="grid grid-2">
+    <div class="card">
+      <h2>Nuevo habitante</h2>
+      <form class="form-grid">
+        <div class="field"><label>Nombre</label><input type="text" placeholder="Christopher"></div>
+        <div class="field"><label>Apellido</label><input type="text" placeholder="Herrera"></div>
+        <div class="field"><label>Número de identificación</label><input type="text" placeholder="0000 00000 0000"></div>
+        <div class="field"><label>Número de casa</label><input type="text" placeholder="012"></div>
+        <div class="field"><label>Es menor</label><select><option>No</option><option>Sí</option></select></div>
+        <div class="field"><label>Estado</label><select><option>Activo</option><option>Inactivo</option></select></div>
+      </form>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn">Guardar</button>
+        <button class="btn secondary">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Resumen por vivienda</h2>
+      <table class="table">
+        <thead><tr><th>Casa</th><th>Habitantes</th><th>Menores</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>012</td><td>5</td><td>2</td><td><span class="badge success">Completo</span></td></tr>
+          <tr><td>018</td><td>3</td><td>1</td><td><span class="badge info">Actualizado</span></td></tr>
+          <tr><td>026</td><td>7</td><td>3</td><td><span class="badge warning">Revisar</span></td></tr>
+          <tr><td>031</td><td>4</td><td>0</td><td><span class="badge success">Completo</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="footer container">Prototipos HTML del Sistema de Gestión y Control del Agua</div>
+</body>
+</html>

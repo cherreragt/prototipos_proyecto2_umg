@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agua almacenada</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav container">
+    <a class="brand" href="dashboard.html">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Sistema de Agua</div>
+        <div class="muted" style="font-size:.84rem">Prototipo web</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="agua.html">Agua</a>
+      <a href="censo.html">Censo</a>
+      <a href="gasto.html">Gasto mensual</a>
+      <a href="pago.html">Pago mantenimiento</a>
+      <a href="notificaciones.html">Notificaciones</a>
+      <a href="login.html">Login</a>
+      <a href="registro.html">Registro</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const current = location.pathname.split('/').pop();
+  document.querySelectorAll('.links a').forEach(a => {
+    if (a.getAttribute('href') === current) a.classList.add('active');
+  });
+});
+</script>
+
+<main class="container">
+  <section class="hero">
+    <h1>Agua almacenada</h1>
+    <p>Registro y monitoreo del nivel de agua de la cisterna, con actualización automática por sensor y edición manual por administración.</p>
+  </section>
+  <section class="grid grid-2">
+    <div class="card">
+      <h2>Estado de cisterna</h2>
+      <p class="muted">Capacidad total: 12,000 litros</p>
+      <div style="margin:18px auto;max-width:280px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:28px">
+        <div style="height:360px;border-radius:20px;border:6px solid rgba(255,255,255,.12);padding:10px;background:#0b1326;display:flex;align-items:flex-end">
+          <div style="width:100%;height:68%;background:linear-gradient(180deg,#22d3ee,#2563eb);border-radius:12px;position:relative">
+            <span style="position:absolute;right:12px;top:10px;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:999px">68%</span>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <span class="badge info">8,160 litros actuales</span>
+        <span class="badge warning">Umbral mínimo configurado</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Actualizar datos</h2>
+      <div class="form-grid">
+        <div class="field"><label>Capacidad total (L)</label><input type="number" value="12000"></div>
+        <div class="field"><label>Nivel actual (L)</label><input type="number" value="8160"></div>
+        <div class="field"><label>Umbral mínimo (%)</label><input type="number" value="30"></div>
+        <div class="field"><label>Fecha de registro</label><input type="datetime-local" value="2026-04-15T21:00"></div>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>Observaciones</label>
+        <textarea placeholder="Anotar corrección manual o incidencia del sensor..."></textarea>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn">Guardar cambios</button>
+        <button class="btn secondary">Sincronizar sensor</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="footer container">Prototipos HTML del Sistema de Gestión y Control del Agua</div>
+</body>
+</html>

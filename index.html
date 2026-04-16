@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototipos del sistema</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav container">
+    <a class="brand" href="dashboard.html">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Sistema de Agua</div>
+        <div class="muted" style="font-size:.84rem">Prototipo web</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="agua.html">Agua</a>
+      <a href="censo.html">Censo</a>
+      <a href="gasto.html">Gasto mensual</a>
+      <a href="pago.html">Pago mantenimiento</a>
+      <a href="notificaciones.html">Notificaciones</a>
+      <a href="login.html">Login</a>
+      <a href="registro.html">Registro</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const current = location.pathname.split('/').pop();
+  document.querySelectorAll('.links a').forEach(a => {
+    if (a.getAttribute('href') === current) a.classList.add('active');
+  });
+});
+</script>
+
+<main class="container">
+  <section class="hero">
+    <h1>Prototipos HTML del sistema de agua</h1>
+    <p>Conjunto de pantallas modernas y minimalistas en HTML + un solo CSS, enlazadas entre sí por href para que puedas navegar y usar como base visual del proyecto.</p>
+  </section>
+  <section class="grid grid-3">
+    <a class="card" href="dashboard.html"><h3>Dashboard</h3><p class="muted">Resumen general, KPIs, alertas y calendarización.</p></a>
+    <a class="card" href="agua.html"><h3>Agua almacenada</h3><p class="muted">Visualización de la cisterna y actualización de niveles.</p></a>
+    <a class="card" href="censo.html"><h3>Censo</h3><p class="muted">Registro de habitantes por vivienda.</p></a>
+    <a class="card" href="gasto.html"><h3>Gasto mensual</h3><p class="muted">Control de consumo por vivienda.</p></a>
+    <a class="card" href="pago.html"><h3>Pago mantenimiento</h3><p class="muted">Registro de pagos por período.</p></a>
+    <a class="card" href="notificaciones.html"><h3>Notificaciones</h3><p class="muted">Centro de alertas y vista móvil.</p></a>
+    <a class="card" href="login.html"><h3>Login</h3><p class="muted">Acceso seguro al sistema.</p></a>
+    <a class="card" href="registro.html"><h3>Registro</h3><p class="muted">Alta de usuarios.</p></a>
+  </section>
+</main>
+
+<div class="footer container">Prototipos HTML del Sistema de Gestión y Control del Agua</div>
+</body>
+</html>

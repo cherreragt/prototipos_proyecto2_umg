@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notificaciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav container">
+    <a class="brand" href="dashboard.html">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Sistema de Agua</div>
+        <div class="muted" style="font-size:.84rem">Prototipo web</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="agua.html">Agua</a>
+      <a href="censo.html">Censo</a>
+      <a href="gasto.html">Gasto mensual</a>
+      <a href="pago.html">Pago mantenimiento</a>
+      <a href="notificaciones.html">Notificaciones</a>
+      <a href="login.html">Login</a>
+      <a href="registro.html">Registro</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const current = location.pathname.split('/').pop();
+  document.querySelectorAll('.links a').forEach(a => {
+    if (a.getAttribute('href') === current) a.classList.add('active');
+  });
+});
+</script>
+
+<main class="container">
+  <section class="hero">
+    <h1>Notificaciones</h1>
+    <p>Módulo transversal para avisos por bajo nivel de agua, mantenimiento, pagos y eventos relevantes del sistema.</p>
+  </section>
+
+  <section class="grid grid-2">
+    <div class="card">
+      <h2>Centro de alertas</h2>
+      <div class="grid">
+        <div class="notice"><div><strong>Nivel bajo de agua</strong><div class="muted">La cisterna alcanzó 29% de capacidad.</div></div><span class="badge danger">Crítica</span></div>
+        <div class="notice"><div><strong>Mantenimiento programado</strong><div class="muted">Se suspenderá el servicio el viernes de 8:00 a 10:00.</div></div><span class="badge warning">Programada</span></div>
+        <div class="notice"><div><strong>Pago aplicado</strong><div class="muted">La vivienda 012 registró el pago del trimestre.</div></div><span class="badge success">Éxito</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Vista tipo móvil</h2>
+      <div class="mobile-list">
+        <div class="mobile-item">
+          <strong>Bajo nivel de agua</strong>
+          <div class="muted" style="margin-top:6px">Se recomienda racionar el consumo durante las próximas horas.</div>
+        </div>
+        <div class="mobile-item">
+          <strong>Mantenimiento mañana 08:00</strong>
+          <div class="muted" style="margin-top:6px">Habrá revisión de tubería principal en sector central.</div>
+        </div>
+        <div class="mobile-item">
+          <strong>Pago confirmado</strong>
+          <div class="muted" style="margin-top:6px">Su pago fue registrado correctamente.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="footer container">Prototipos HTML del Sistema de Gestión y Control del Agua</div>
+</body>
+</html>

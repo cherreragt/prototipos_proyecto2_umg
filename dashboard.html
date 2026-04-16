@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav container">
+    <a class="brand" href="dashboard.html">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Sistema de Agua</div>
+        <div class="muted" style="font-size:.84rem">Prototipo web</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="agua.html">Agua</a>
+      <a href="censo.html">Censo</a>
+      <a href="gasto.html">Gasto mensual</a>
+      <a href="pago.html">Pago mantenimiento</a>
+      <a href="notificaciones.html">Notificaciones</a>
+      <a href="login.html">Login</a>
+      <a href="registro.html">Registro</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const current = location.pathname.split('/').pop();
+  document.querySelectorAll('.links a').forEach(a => {
+    if (a.getAttribute('href') === current) a.classList.add('active');
+  });
+});
+</script>
+
+<main class="container">
+  <section class="hero">
+    <h1>Dashboard del sistema</h1>
+    <p>Vista centralizada para monitorear agua disponible, consumo, predicción de duración, calendarización y alertas operativas.</p>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><small>Agua consumida ayer</small><strong>7,864 L</strong></div>
+    <div class="kpi"><small>Días estimados restantes</small><strong>80</strong></div>
+    <div class="kpi"><small>Viviendas registradas</small><strong>128</strong></div>
+    <div class="kpi"><small>Alertas activas</small><strong>6</strong></div>
+  </section>
+
+  <section class="grid grid-2" style="margin-top:22px">
+    <div class="card">
+      <h2>Nivel actual de agua</h2>
+      <p class="muted">Monitoreo de la cisterna comunitaria.</p>
+      <div class="progress" style="margin:16px 0 10px"><span style="width:68%"></span></div>
+      <div class="actions">
+        <span class="badge info">68% disponible</span>
+        <span class="badge warning">Umbral mínimo: 30%</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Distribución programada</h2>
+      <div class="form-grid">
+        <div class="field"><label>Fecha</label><input type="date" value="2026-04-20"></div>
+        <div class="field"><label>Sector</label><select><option>Sector central</option><option>Sector norte</option><option>Sector sur</option></select></div>
+        <div class="field"><label>Hora inicio</label><input type="time" value="20:00"></div>
+        <div class="field"><label>Hora fin</label><input type="time" value="22:00"></div>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn">Guardar planificación</button>
+        <button class="btn secondary">Limpiar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-2" style="margin-top:22px">
+    <div class="card">
+      <h2>Alertas recientes</h2>
+      <div class="grid">
+        <div class="notice"><div><strong>Bajo nivel de agua</strong><div class="muted">El nivel cayó por debajo del 35%.</div></div><span class="badge danger">Crítica</span></div>
+        <div class="notice"><div><strong>Mantenimiento programado</strong><div class="muted">Inspección de tubería principal mañana 08:00.</div></div><span class="badge warning">Aviso</span></div>
+        <div class="notice"><div><strong>Pago registrado</strong><div class="muted">Casa 012 realizó pago del trimestre actual.</div></div><span class="badge success">Confirmado</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Resumen de módulos</h2>
+      <table class="table">
+        <thead><tr><th>Módulo</th><th>Estado</th><th>Última actualización</th></tr></thead>
+        <tbody>
+          <tr><td>Agua almacenada</td><td><span class="badge success">Activo</span></td><td>Hace 2 min</td></tr>
+          <tr><td>Consumo mensual</td><td><span class="badge success">Activo</span></td><td>Hoy 09:12</td></tr>
+          <tr><td>Pagos</td><td><span class="badge info">Operativo</span></td><td>Hoy 10:45</td></tr>
+          <tr><td>Mantenimiento</td><td><span class="badge warning">Pendiente</span></td><td>Ayer 16:30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="footer container">Prototipos HTML del Sistema de Gestión y Control del Agua</div>
+</body>
+</html>

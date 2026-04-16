@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gasto mensual</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav container">
+    <a class="brand" href="dashboard.html">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Sistema de Agua</div>
+        <div class="muted" style="font-size:.84rem">Prototipo web</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="agua.html">Agua</a>
+      <a href="censo.html">Censo</a>
+      <a href="gasto.html">Gasto mensual</a>
+      <a href="pago.html">Pago mantenimiento</a>
+      <a href="notificaciones.html">Notificaciones</a>
+      <a href="login.html">Login</a>
+      <a href="registro.html">Registro</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const current = location.pathname.split('/').pop();
+  document.querySelectorAll('.links a').forEach(a => {
+    if (a.getAttribute('href') === current) a.classList.add('active');
+  });
+});
+</script>
+
+<main class="container">
+  <section class="hero">
+    <h1>Gasto mensual de agua por cliente</h1>
+    <p>Captura operativa del consumo por vivienda, con espacio para consultar historial y detectar posibles consumos anómalos.</p>
+  </section>
+
+  <section class="grid grid-2">
+    <div class="card">
+      <h2>Registro mensual</h2>
+      <div class="form-grid">
+        <div class="field"><label>Número de casa</label><input type="text" placeholder="012"></div>
+        <div class="field"><label>Número de personas</label><input type="number" placeholder="5"></div>
+        <div class="field"><label>Litros consumidos</label><input type="number" placeholder="1200"></div>
+        <div class="field"><label>Período</label><input type="month" value="2026-04"></div>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn">Guardar consumo</button>
+        <button class="btn secondary">Consultar historial</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Consulta rápida</h2>
+      <div class="form-grid">
+        <div class="field"><label>Número de casa</label><input type="text" placeholder="012"></div>
+        <div class="field"><label>Acción</label><select><option>Buscar</option><option>Editar</option><option>Eliminar</option></select></div>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn">Buscar</button>
+        <button class="btn warning">Editar</button>
+        <button class="btn danger">Eliminar</button>
+      </div>
+      <div style="margin-top:18px" class="notice">
+        <div><strong>Consumo detectado</strong><div class="muted">Casa 012 reporta 1,200 L en abril 2026.</div></div>
+        <span class="badge warning">Revisar patrón</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="footer container">Prototipos HTML del Sistema de Gestión y Control del Agua</div>
+</body>
+</html>
